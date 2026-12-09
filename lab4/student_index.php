@@ -25,8 +25,8 @@
             <!-- Phần tiêu đề & nút thêm mới -->
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
                 <h4 class="mb-0 fw-semibold text-dark">Danh sách sinh viên</h4>
-                <a href="#" class="btn btn-primary px-3 shadow-sm">
-                    + Thêm sinh viên
+                <a href="student_add.php" class="btn btn-primary">
+                    +Thêm sinh viên
                 </a>
             </div>
 
@@ -63,7 +63,7 @@
                                         </td>
                                         <td class="text-center pe-4">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a href="#" class="btn btn-outline-info">Chi tiết</a>
+                                                <a href="student_detail.php?id=<?= $student->id; ?>" class="btn btn-outline-info">Chi tiết</a>
                                                 <a href="#" class="btn btn-outline-warning">Sửa</a>
                                                 <a href="#" class="btn btn-outline-danger">Xóa</a>
                                             </div>

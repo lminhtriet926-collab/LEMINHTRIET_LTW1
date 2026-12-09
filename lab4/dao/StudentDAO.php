@@ -17,10 +17,11 @@ class StudentDAO
         $sql = "SELECT * FROM student ORDER BY id DESC";
         $result = $this->conn->query($sql);
         $students = [];
+
         while ($row = $result->fetch_assoc()) {
             $student = new Student(
-                $row["Studencode"], // Đã sửa khớp với tên cột trong SQL
-                $row["Fullname"],   // Đã sửa khớp với tên cột trong SQL
+                $row["Studencode"],
+                $row["Fullname"],
                 $row["phone"],
                 $row["gender"]
             );
@@ -28,7 +29,49 @@ class StudentDAO
             $student->createdAt = $row["created_at"];
             $students[] = $student;
         }
+
         return $students;
     }
-}
 
+    public function getById(int $id)
+    {
+        $sql = "SELECT * FROM student WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+
+        if (!$row) {
+            return null;
+        }
+
+        $student = new Student(
+            $row["Studencode"],
+            $row["Fullname"],
+            $row["phone"],
+            $row["gender"]
+        );
+        $student->id = $row["id"];
+        $student->createdAt = $row["created_at"];
+
+        return $student;
+    }
+    // Thêm sinh viên
+    public function insert(Student $student)
+    {
+        $sql = "INSERT INTO students(studentcode,
+fullname, phone, gender)
+VALUES (?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param(
+            "ssss",
+            $student->studentCode,
+            $student->fullName,
+            $student->phone,
+            $student->gender
+        );
+        return $stmt->execute();
+    }
+}
